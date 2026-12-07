@@ -23,9 +23,11 @@ SENSORS: dict[str, tuple[str | None, str | None]] = {
     "adega": ("sensor.acb08_pid_temperature_average", None),
     "coz": ("sensor.lywsd02811887_temperature", "sensor.lywsd02811887_humidity"),
     "sala": ("sensor.atc28ee36_temperature", "sensor.atc28ee36_humidity"),
-    "gui": ("sensor.atc18721e_temperature", "sensor.atc18721e_humidity"),
+    "gui": ("sensor.atc299ce1_temperature", "sensor.atc299ce1_humidity"),
     "quarto": ("sensor.atcd62b3c_temperature_2", "sensor.atcd62b3c_humidity_2"),
     "isa": (None, None),
+    "churras": ("sensor.atc33b234_temperature", "sensor.atc33b234_humidity"),   # by the adega
+    "cerveja": ("sensor.atccbb78b_temperature", None),                          # beer freezer
 }
 ROOM_FIELDS = ("coz", "sala", "gui", "quarto", "isa")
 
@@ -40,6 +42,7 @@ class Room:
     lights: tuple[str, ...]                     # light names, in key order
     climate: str                                # SENSORS field
     extras: tuple[tuple[str, str, str, str], ...] = ()   # (label, entity, text when on, when off)
+    readings: tuple[tuple[str, str], ...] = ()           # (label, SENSORS field) extra temperatures
 
     @property
     def entities(self) -> list[str]:
@@ -55,7 +58,8 @@ ROOMS: dict[str, Room] = {r.id: r for r in [
     Room("quarto", "Quarto", ("quarto",), ("Quarto",), "quarto"),
     Room("gui", "Gui", ("homegui",), ("HomeGui",), "gui",
          (("PC", "switch.pc_gui", "ligado", "desligado"),)),
-    Room("churras", "Churrasqueira", ("churras",), ("Churrasqueira",), "ext"),
+    Room("churras", "Churrasqueira", ("churras",), ("Churrasqueira",), "churras",
+         readings=(("Adega", "adega"), ("Cerveja", "cerveja"), ("Lá fora", "ext"))),
 ]}
 ROOM_OF = {n: r.id for r in ROOMS.values() for n in r.lights}           # light name -> room id
 ROOM_ORDER = list(dict.fromkeys(ROOM_OF[n] for n in fp.ORDER))           # HL_LEFT/HL_RIGHT cycle
@@ -141,7 +145,7 @@ def climate(room: Room, v: View) -> tuple[str, str]:
 
 
 def extra_rows(room: Room, v: View) -> list[tuple[str, str]]:
-    rows = []
+    rows = [(label, v.temps.get(k, "--°")) for label, k in room.readings]
     for label, e, on, off in room.extras:
         st = v.extras.get(e)
         rows.append((label, on if st == "on" else off if st == "off" else "--"))

@@ -429,20 +429,29 @@ def render(lit=frozenset(), pressed: Collection = (), temps=None, minimaps=True,
     d.polygon([(nx + 34, ny), (nx + 24, ny - 6), (nx + 24, ny + 6)], fill=BLACK)
     d.text((nx + 38, ny - 6), "N", font=F_SMALL, fill=BLACK)
 
-    # side windows: climate outside + rooms
-    lw = mac_window(img, d, (8, 56, 196, 214), "Lá fora")
+    # side windows: climate outside, churrasqueira (adega + beer freezer), rooms
+    lw = mac_window(img, d, (8, 56, 196, 180), "Lá fora")
     lcx = (lw[0] + lw[2]) / 2
-    DYN["ext"] = (lcx, lw[1] + 40, "center", 34)
-    DYN["ext_h"] = (lcx, lw[1] + 80, "center", 15)
+    DYN["ext"] = (lcx, lw[1] + 38, "center", 34)
+    DYN["ext_h"] = (lcx, lw[1] + 78, "center", 15)
     if values:
-        text_c(d, (lcx, lw[1] + 40), temps.get("ext", "--°"), F_BIG)
-        text_c(d, (lcx, lw[1] + 80), temps.get("ext_h", "--% umidade"), F_BODY)
-    d.line([(lw[0] + 12, lw[1] + 100), (lw[2] - 12, lw[1] + 100)], fill=BLACK)
-    d.text((lw[0] + 14, lw[1] + 110), "Adega", font=F_BODY, fill=BLACK)
-    a = temps.get("adega", "--°")
-    DYN["adega"] = (lw[2] - 14, lw[1] + 117, "right", 15)
+        text_c(d, (lcx, lw[1] + 38), temps.get("ext", "--°"), F_BIG)
+        text_c(d, (lcx, lw[1] + 78), temps.get("ext_h", "--% umidade"), F_BODY)
+
+    cw_ = mac_window(img, d, (8, 194, 196, win[3] + 2), "Churrasqueira")
+    DYN["churras"] = (lcx, cw_[1] + 38, "center", 34)
+    DYN["churras_h"] = (lcx, cw_[1] + 78, "center", 15)
     if values:
-        d.text((lw[2] - 14 - d.textbbox((0, 0), a, font=F_BODY)[2], lw[1] + 110), a, font=F_BODY, fill=BLACK)
+        text_c(d, (lcx, cw_[1] + 38), temps.get("churras", "--°"), F_BIG)
+        text_c(d, (lcx, cw_[1] + 78), temps.get("churras_h", "--% umidade"), F_BODY)
+    d.line([(cw_[0] + 12, cw_[1] + 100), (cw_[2] - 12, cw_[1] + 100)], fill=BLACK)
+    for j, (lab, k) in enumerate((("Adega", "adega"), ("Cerveja", "cerveja"))):
+        y = cw_[1] + 112 + j * 30
+        d.text((cw_[0] + 14, y), lab, font=F_BODY, fill=BLACK)
+        DYN[k] = (cw_[2] - 14, y + 7, "right", 15)
+        if values:
+            t = temps.get(k, "--°")
+            d.text((cw_[2] - 14 - d.textbbox((0, 0), t, font=F_BODY)[2], y), t, font=F_BODY, fill=BLACK)
 
     rw = mac_window(img, d, (W - 197, 56, W - 9, 270), "Dentro")
     rows = [("Cozinha", "coz"), ("Sala de TV", "sala"), ("Gui", "gui"), ("Quarto", "quarto"), ("Isa", "isa")]
