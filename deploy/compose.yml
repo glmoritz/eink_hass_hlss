@@ -1,5 +1,5 @@
 # Production on the Linux Docker host (pfsensehost), next to eink-llss and eink-hlss (chess).
-# Internal-only: on the internal_containers macvlan pinned at 172.30.0.50, only LLSS calls it.
+# Internal-only: on the internal_containers macvlan pinned at 172.30.0.58, only LLSS calls it.
 # DNS eink-hlss-hass.tutu.lan -> .50; the LLSS hlss_types row for this service uses
 # base_url http://eink-hlss-hass.tutu.lan:8000/api. HA is reached at homeassistant.tutu.lan.
 name: eink-hlss-hass
@@ -21,7 +21,7 @@ services:
       - hlss-hass-data:/data
     networks:
       internal_containers:
-        ipv4_address: 172.30.0.50
+        ipv4_address: 172.30.0.58
 
 volumes:
   hlss-hass-data:
