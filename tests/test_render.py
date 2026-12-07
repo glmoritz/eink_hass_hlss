@@ -1,0 +1,60 @@
+import io
+from datetime import datetime
+
+from PIL import Image
+
+from hass_hlss import home
+from hass_hlss.render import floorplan as fp
+from hass_hlss.screen import build_frame
+
+NOW = datetime(2026, 12, 5, 14, 37)
+
+
+def test_keys_follow_plan_order():
+    names = [n for n, _ in home.KEYS]
+    assert names == fp.ORDER and len(names) == 8
+    xs = [fp.LIGHTS[n]["badge"][0] for n in names]
+    assert xs == sorted(xs)
+
+
+def test_enabled_mask_skips_lights_without_entity():
+    mask = home.bottom_enabled_mask()
+    for i, (_, e) in enumerate(home.KEYS):
+        assert bool(mask >> i & 1) == bool(e)
+
+
+def test_formatting():
+    assert home.fmt_temp("23.44") == "23,4°"
+    assert home.fmt_temp("unavailable") == "--°"
+    assert home.fmt_hum("64.6") == "65% umidade"
+    assert home.fmt_hum(None) == ""
+
+
+def test_view_and_frame():
+    e = home.KEYS[0][1]
+    v = home.view({e: "on", "sensor.atc6b02b0_temperature": "21.2"}, NOW)
+    assert v.lit == {home.KEYS[0][0]} and v.temps["ext"] == "21,2°" and v.temps["isa"] == ("--°", "")
+    f = build_frame(v, home.HOME, 50, 50)
+    img = Image.open(io.BytesIO(f.png))
+    assert img.size == (800, 480) and img.mode == "1"
+    assert Image.open(io.BytesIO(f.bottom_pressed)).size == (800, 50)
+    assert Image.open(io.BytesIO(f.top_pressed)).size == (800, 50)
+    # same view -> same pixels; a light change -> different pixels
+    assert build_frame(v, home.HOME, 0, 0).hash == f.hash
+    assert build_frame(home.view({}, NOW), home.HOME, 0, 0).hash != f.hash
+
+
+def test_every_key_has_a_room_and_rooms_render():
+    assert [home.ROOM_OF[n] for n, _ in home.KEYS][0] == "cozinha"
+    assert home.ROOM_ORDER == ["cozinha", "sala", "isa", "quarto", "gui", "churras"]
+    v = home.view({home.KEYS[1][1]: "on", "switch.tv_sala": "on"}, NOW)
+    hashes = set()
+    for room in home.ROOMS:
+        f = build_frame(v, room, 50, 50)
+        assert Image.open(io.BytesIO(f.png)).size == (800, 480)
+        assert f.top_mask & (1 << 7)                       # ESC = back
+        hashes.add(f.hash)
+    assert len(hashes) == len(home.ROOMS)
+    assert home.top_enabled_mask("isa") == 1 << 7          # no automated light: no "Apagar cômodo"
+    assert home.extra_rows(home.ROOMS["sala"], v) == [("TV", "ligada")]
+    assert home.climate(home.ROOMS["isa"], v) == ("--°", "sem sensor")

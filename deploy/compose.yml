@@ -1,0 +1,31 @@
+# Production on the Linux Docker host (pfsensehost), next to eink-llss and eink-hlss (chess).
+# Internal-only: on the internal_containers macvlan pinned at 172.30.0.50, only LLSS calls it.
+# DNS eink-hlss-hass.tutu.lan -> .50; the LLSS hlss_types row for this service uses
+# base_url http://eink-hlss-hass.tutu.lan:8000/api. HA is reached at homeassistant.tutu.lan.
+name: eink-hlss-hass
+services:
+  hlss-hass:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+      network: host          # this host's docker has no default bridge: RUN steps need host net
+    image: eink-hlss-hass:latest
+    container_name: eink-hlss-hass
+    restart: unless-stopped
+    env_file:
+      - .env               # deploy/.env (HLSS_SHARED_KEY, HA_TOKEN; git-ignored)
+    environment:
+      - PORT=8000
+      - TZ=America/Sao_Paulo
+    volumes:
+      - hlss-hass-data:/data
+    networks:
+      internal_containers:
+        ipv4_address: 172.30.0.50
+
+volumes:
+  hlss-hass-data:
+
+networks:
+  internal_containers:
+    external: true

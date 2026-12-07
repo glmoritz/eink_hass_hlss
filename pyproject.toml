@@ -1,0 +1,40 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "eink-hass-hlss"
+version = "0.1.0"
+description = "High Level Screen Service: Home Assistant lights/climate floorplan for the LLSS e-ink terminal"
+readme = "README.md"
+license = "BSD-2-Clause"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.110",
+    "uvicorn[standard]>=0.27",
+    "pydantic>=2.5",
+    "pydantic-settings>=2.1",
+    "httpx>=0.26",
+    "PyJWT>=2.8",
+    "pillow>=10.2",
+    "websockets>=13",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-asyncio>=0.23", "ruff>=0.4"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/hass_hlss"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+asyncio_mode = "auto"
+
+[tool.ruff]
+line-length = 120
+src = ["src"]
+extend-exclude = ["src/hass_hlss/render/floorplan.py"]   # ported mockup, kept close to the original
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "UP", "B"]
+ignore = ["UP042", "B008"]   # str-Enum for pydantic; Depends() defaults are the FastAPI idiom

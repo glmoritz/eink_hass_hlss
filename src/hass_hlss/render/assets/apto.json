@@ -1,0 +1,1433 @@
+{
+ "units": "cm",
+ "ceiling": 260,
+ "north_deg": 90,
+ "note": "+x = north (sacada). Traced from Model 6 blueprint.",
+ "walls": [
+  {
+   "id": "central",
+   "start": [
+    47.2,
+    7.9
+   ],
+   "end": [
+    1086.0,
+    7.9
+   ],
+   "thickness": 15.7,
+   "height": 260
+  },
+  {
+   "id": "entry",
+   "start": [
+    56.1,
+    0.0
+   ],
+   "end": [
+    56.1,
+    115.4
+   ],
+   "thickness": 13.6,
+   "height": 260
+  },
+  {
+   "id": "lavabo_top",
+   "start": [
+    0.0,
+    110.2
+   ],
+   "end": [
+    138.5,
+    110.2
+   ],
+   "thickness": 10.5,
+   "height": 260
+  },
+  {
+   "id": "west_lav",
+   "start": [
+    6.8,
+    104.9
+   ],
+   "end": [
+    6.8,
+    556.1
+   ],
+   "thickness": 13.6,
+   "height": 260
+  },
+  {
+   "id": "lavabo_r",
+   "start": [
+    139.0,
+    115.4
+   ],
+   "end": [
+    139.0,
+    290.7
+   ],
+   "thickness": 15.7,
+   "height": 260
+  },
+  {
+   "id": "coz_top",
+   "start": [
+    131.2,
+    123.3
+   ],
+   "end": [
+    320.0,
+    123.3
+   ],
+   "thickness": 15.7,
+   "height": 260
+  },
+  {
+   "id": "lavabo_bot",
+   "start": [
+    0.0,
+    291.2
+   ],
+   "end": [
+    157.4,
+    291.2
+   ],
+   "thickness": 15.7,
+   "height": 260
+  },
+  {
+   "id": "area_coz",
+   "start": [
+    149.5,
+    283.3
+   ],
+   "end": [
+    149.5,
+    556.1
+   ],
+   "thickness": 15.7,
+   "height": 260
+  },
+  {
+   "id": "area_peit",
+   "start": [
+    0.0,
+    548.3
+   ],
+   "end": [
+    141.7,
+    548.3
+   ],
+   "thickness": 15.7,
+   "height": 90
+  },
+  {
+   "id": "coz_out",
+   "start": [
+    141.7,
+    548.3
+   ],
+   "end": [
+    311.6,
+    548.3
+   ],
+   "thickness": 15.7,
+   "height": 260
+  },
+  {
+   "id": "coz_stub",
+   "start": [
+    382.5,
+    325.3
+   ],
+   "end": [
+    382.5,
+    550.9
+   ],
+   "thickness": 15.7,
+   "height": 260
+  },
+  {
+   "id": "tv_bwc",
+   "start": [
+    304.3,
+    550.9
+   ],
+   "end": [
+    715.6,
+    550.9
+   ],
+   "thickness": 14.7,
+   "height": 260
+  },
+  {
+   "id": "west_out",
+   "start": [
+    312.2,
+    543.5
+   ],
+   "end": [
+    312.2,
+    1002.1
+   ],
+   "thickness": 15.7,
+   "height": 260
+  },
+  {
+   "id": "bwc_circ",
+   "start": [
+    566.6,
+    550.9
+   ],
+   "end": [
+    566.6,
+    692.5
+   ],
+   "thickness": 14.7,
+   "height": 260
+  },
+  {
+   "id": "tv_wall",
+   "start": [
+    707.8,
+    272.8
+   ],
+   "end": [
+    707.8,
+    558.2
+   ],
+   "thickness": 15.7,
+   "height": 260
+  },
+  {
+   "id": "gui_north",
+   "start": [
+    699.9,
+    280.7
+   ],
+   "end": [
+    1044.1,
+    280.7
+   ],
+   "thickness": 15.7,
+   "height": 260
+  },
+  {
+   "id": "sac_south",
+   "start": [
+    1044.1,
+    280.7
+   ],
+   "end": [
+    1082.9,
+    280.7
+   ],
+   "thickness": 15.7,
+   "height": 100
+  },
+  {
+   "id": "east_out",
+   "start": [
+    1036.2,
+    272.8
+   ],
+   "end": [
+    1036.2,
+    1002.1
+   ],
+   "thickness": 15.7,
+   "height": 260
+  },
+  {
+   "id": "gui_bot",
+   "start": [
+    708.3,
+    550.9
+   ],
+   "end": [
+    1044.1,
+    550.9
+   ],
+   "thickness": 14.7,
+   "height": 260
+  },
+  {
+   "id": "bwcs_w",
+   "start": [
+    802.7,
+    543.5
+   ],
+   "end": [
+    802.7,
+    692.5
+   ],
+   "thickness": 21.0,
+   "height": 260
+  },
+  {
+   "id": "row",
+   "start": [
+    304.3,
+    684.7
+   ],
+   "end": [
+    1044.1,
+    684.7
+   ],
+   "thickness": 15.7,
+   "height": 260
+  },
+  {
+   "id": "isa_suite",
+   "start": [
+    660.5,
+    676.8
+   ],
+   "end": [
+    660.5,
+    1002.1
+   ],
+   "thickness": 15.7,
+   "height": 260
+  },
+  {
+   "id": "south_out",
+   "start": [
+    304.3,
+    994.2
+   ],
+   "end": [
+    1044.1,
+    994.2
+   ],
+   "thickness": 15.7,
+   "height": 260
+  },
+  {
+   "id": "sacada_peit",
+   "start": [
+    1078.7,
+    15.7
+   ],
+   "end": [
+    1078.7,
+    288.6
+   ],
+   "thickness": 8.4,
+   "height": 100
+  },
+  {
+   "id": "pillar",
+   "start": [
+    905.0,
+    262.3
+   ],
+   "end": [
+    905.0,
+    288.6
+   ],
+   "thickness": 15.7,
+   "height": 260
+  }
+ ],
+ "openings": [
+  {
+   "wall": "entry",
+   "kind": "frontDoor",
+   "x": 56.1,
+   "y": 57.7,
+   "angle": 90,
+   "width": 80,
+   "height": 210,
+   "sill": 0,
+   "depth": 13.6
+  },
+  {
+   "wall": "lavabo_top",
+   "kind": "door",
+   "x": 99.7,
+   "y": 110.2,
+   "angle": 0,
+   "width": 60,
+   "height": 210,
+   "sill": 0,
+   "depth": 10.5
+  },
+  {
+   "wall": "coz_top",
+   "kind": "door",
+   "x": 257.1,
+   "y": 123.3,
+   "angle": 0,
+   "width": 80,
+   "height": 210,
+   "sill": 0,
+   "depth": 15.7
+  },
+  {
+   "wall": "area_coz",
+   "kind": "door",
+   "x": 149.5,
+   "y": 348.4,
+   "angle": 90,
+   "width": 80,
+   "height": 210,
+   "sill": 0,
+   "depth": 15.7
+  },
+  {
+   "wall": "west_lav",
+   "kind": "window",
+   "x": 6.8,
+   "y": 199.4,
+   "angle": 90,
+   "width": 40,
+   "height": 60,
+   "sill": 150,
+   "depth": 13.6
+  },
+  {
+   "wall": "coz_out",
+   "kind": "window",
+   "x": 230.8,
+   "y": 548.3,
+   "angle": 0,
+   "width": 120,
+   "height": 100,
+   "sill": 110,
+   "depth": 15.7
+  },
+  {
+   "wall": "coz_stub",
+   "kind": "hatch",
+   "x": 382.5,
+   "y": 377.8,
+   "angle": 90,
+   "width": 75,
+   "height": 60,
+   "sill": 105,
+   "depth": 15.7
+  },
+  {
+   "wall": "tv_bwc",
+   "kind": "door",
+   "x": 606.5,
+   "y": 550.9,
+   "angle": 0,
+   "width": 70,
+   "height": 210,
+   "sill": 0,
+   "depth": 14.7
+  },
+  {
+   "wall": "bwc_circ",
+   "kind": "door",
+   "x": 566.6,
+   "y": 631.7,
+   "angle": 90,
+   "width": 60,
+   "height": 210,
+   "sill": 0,
+   "depth": 14.7
+  },
+  {
+   "wall": "gui_bot",
+   "kind": "door",
+   "x": 753.4,
+   "y": 550.9,
+   "angle": 0,
+   "width": 70,
+   "height": 210,
+   "sill": 0,
+   "depth": 14.7
+  },
+  {
+   "wall": "row",
+   "kind": "door",
+   "x": 606.5,
+   "y": 684.7,
+   "angle": 0,
+   "width": 70,
+   "height": 210,
+   "sill": 0,
+   "depth": 15.7
+  },
+  {
+   "wall": "row",
+   "kind": "door",
+   "x": 757.6,
+   "y": 684.7,
+   "angle": 0,
+   "width": 70,
+   "height": 210,
+   "sill": 0,
+   "depth": 15.7
+  },
+  {
+   "wall": "row",
+   "kind": "door",
+   "x": 855.2,
+   "y": 684.7,
+   "angle": 0,
+   "width": 60,
+   "height": 210,
+   "sill": 0,
+   "depth": 15.7
+  },
+  {
+   "wall": "west_out",
+   "kind": "window",
+   "x": 312.2,
+   "y": 615.9,
+   "angle": 90,
+   "width": 60,
+   "height": 60,
+   "sill": 150,
+   "depth": 15.7
+  },
+  {
+   "wall": "east_out",
+   "kind": "window",
+   "x": 1036.2,
+   "y": 425.0,
+   "angle": 90,
+   "width": 120,
+   "height": 120,
+   "sill": 100,
+   "depth": 15.7
+  },
+  {
+   "wall": "east_out",
+   "kind": "window",
+   "x": 1036.2,
+   "y": 619.1,
+   "angle": 90,
+   "width": 60,
+   "height": 60,
+   "sill": 150,
+   "depth": 15.7
+  },
+  {
+   "wall": "east_out",
+   "kind": "window",
+   "x": 1036.2,
+   "y": 839.5,
+   "angle": 90,
+   "width": 140,
+   "height": 120,
+   "sill": 90,
+   "depth": 15.7
+  },
+  {
+   "wall": "south_out",
+   "kind": "window",
+   "x": 487.9,
+   "y": 994.2,
+   "angle": 0,
+   "width": 120,
+   "height": 120,
+   "sill": 100,
+   "depth": 15.7
+  }
+ ],
+ "rooms": [
+  {
+   "id": "hall",
+   "name": "Hall",
+   "points": [
+    [
+     63.0,
+     15.7
+    ],
+    [
+     390.3,
+     15.7
+    ],
+    [
+     390.3,
+     115.4
+    ],
+    [
+     63.0,
+     115.4
+    ]
+   ],
+   "floor": "wood"
+  },
+  {
+   "id": "estar",
+   "name": "Estar",
+   "points": [
+    [
+     390.3,
+     15.7
+    ],
+    [
+     813.2,
+     15.7
+    ],
+    [
+     813.2,
+     272.8
+    ],
+    [
+     390.3,
+     272.8
+    ]
+   ],
+   "floor": "wood"
+  },
+  {
+   "id": "salatv",
+   "name": "Sala de TV",
+   "points": [
+    [
+     390.3,
+     272.8
+    ],
+    [
+     699.9,
+     272.8
+    ],
+    [
+     699.9,
+     543.5
+    ],
+    [
+     390.3,
+     543.5
+    ]
+   ],
+   "floor": "wood"
+  },
+  {
+   "id": "cozinha",
+   "name": "Cozinha",
+   "points": [
+    [
+     157.4,
+     131.2
+    ],
+    [
+     390.3,
+     131.2
+    ],
+    [
+     390.3,
+     543.5
+    ],
+    [
+     157.4,
+     543.5
+    ]
+   ],
+   "floor": "ktile"
+  },
+  {
+   "id": "churras",
+   "name": "Churrasqueira",
+   "points": [
+    [
+     813.2,
+     15.7
+    ],
+    [
+     1075.6,
+     15.7
+    ],
+    [
+     1075.6,
+     272.8
+    ],
+    [
+     813.2,
+     272.8
+    ]
+   ],
+   "floor": "deck"
+  },
+  {
+   "id": "lavabo",
+   "name": "Lavabo",
+   "points": [
+    [
+     13.6,
+     115.4
+    ],
+    [
+     131.2,
+     115.4
+    ],
+    [
+     131.2,
+     283.3
+    ],
+    [
+     13.6,
+     283.3
+    ]
+   ],
+   "floor": "tile"
+  },
+  {
+   "id": "areasv",
+   "name": "Área de serviço",
+   "points": [
+    [
+     13.6,
+     299.1
+    ],
+    [
+     141.7,
+     299.1
+    ],
+    [
+     141.7,
+     540.4
+    ],
+    [
+     13.6,
+     540.4
+    ]
+   ],
+   "floor": "tile"
+  },
+  {
+   "id": "homegui",
+   "name": "HomeGui",
+   "points": [
+    [
+     715.6,
+     288.6
+    ],
+    [
+     1028.3,
+     288.6
+    ],
+    [
+     1028.3,
+     543.5
+    ],
+    [
+     715.6,
+     543.5
+    ]
+   ],
+   "floor": "wood"
+  },
+  {
+   "id": "bwc",
+   "name": "BWC",
+   "points": [
+    [
+     320.0,
+     558.2
+    ],
+    [
+     559.3,
+     558.2
+    ],
+    [
+     559.3,
+     676.8
+    ],
+    [
+     320.0,
+     676.8
+    ]
+   ],
+   "floor": "tile"
+  },
+  {
+   "id": "circ",
+   "name": "Circulação",
+   "points": [
+    [
+     574.0,
+     558.2
+    ],
+    [
+     795.4,
+     558.2
+    ],
+    [
+     795.4,
+     676.8
+    ],
+    [
+     574.0,
+     676.8
+    ]
+   ],
+   "floor": "wood"
+  },
+  {
+   "id": "bwcs",
+   "name": "BWC suíte",
+   "points": [
+    [
+     813.2,
+     558.2
+    ],
+    [
+     1028.3,
+     558.2
+    ],
+    [
+     1028.3,
+     676.8
+    ],
+    [
+     813.2,
+     676.8
+    ]
+   ],
+   "floor": "tile"
+  },
+  {
+   "id": "isa",
+   "name": "HomeIsa",
+   "points": [
+    [
+     320.0,
+     692.5
+    ],
+    [
+     652.7,
+     692.5
+    ],
+    [
+     652.7,
+     986.4
+    ],
+    [
+     320.0,
+     986.4
+    ]
+   ],
+   "floor": "wood"
+  },
+  {
+   "id": "quarto",
+   "name": "Quarto",
+   "points": [
+    [
+     668.4,
+     692.5
+    ],
+    [
+     1028.3,
+     692.5
+    ],
+    [
+     1028.3,
+     986.4
+    ],
+    [
+     668.4,
+     986.4
+    ]
+   ],
+   "floor": "wood"
+  }
+ ],
+ "furniture": [
+  {
+   "catalog": "eTeks#sofa2",
+   "x": 437.6,
+   "y": 419.7,
+   "angle": -90,
+   "name": "Sofá",
+   "size": null,
+   "elevation": 0
+  },
+  {
+   "catalog": "eTeks#coffeeTable",
+   "x": 529.9,
+   "y": 419.7,
+   "angle": -90,
+   "name": "Mesa de centro",
+   "size": [
+    100,
+    46,
+    40
+   ],
+   "elevation": 0
+  },
+  {
+   "catalog": "eTeks#tvUnit",
+   "x": 671.6,
+   "y": 419.7,
+   "angle": 90,
+   "name": "Rack",
+   "size": [
+    160,
+    40,
+    50
+   ],
+   "elevation": 0
+  },
+  {
+   "catalog": "eTeks#flatTV",
+   "x": 687.3,
+   "y": 419.7,
+   "angle": 90,
+   "name": "TV",
+   "size": [
+    140,
+    8,
+    82
+   ],
+   "elevation": 95
+  },
+  {
+   "catalog": "eTeks#table",
+   "x": 613.9,
+   "y": 125.9,
+   "angle": 0,
+   "name": "Mesa",
+   "size": null,
+   "elevation": 0
+  },
+  {
+   "catalog": "eTeks#chair2",
+   "x": 571.9,
+   "y": 78.7,
+   "angle": 180,
+   "name": "Cadeira",
+   "size": null,
+   "elevation": 0
+  },
+  {
+   "catalog": "eTeks#chair2",
+   "x": 655.8,
+   "y": 78.7,
+   "angle": 180,
+   "name": "Cadeira",
+   "size": null,
+   "elevation": 0
+  },
+  {
+   "catalog": "eTeks#chair2",
+   "x": 571.9,
+   "y": 173.1,
+   "angle": 0,
+   "name": "Cadeira",
+   "size": null,
+   "elevation": 0
+  },
+  {
+   "catalog": "eTeks#chair2",
+   "x": 655.8,
+   "y": 173.1,
+   "angle": 0,
+   "name": "Cadeira",
+   "size": null,
+   "elevation": 0
+  },
+  {
+   "catalog": "eTeks#sink",
+   "x": 343.1,
+   "y": 388.2,
+   "angle": 90,
+   "name": "Pia",
+   "size": null,
+   "elevation": 0
+  },
+  {
+   "catalog": "eTeks#cooker",
+   "x": 343.1,
+   "y": 482.7,
+   "angle": 90,
+   "name": "Fogão",
+   "size": null,
+   "elevation": 0
+  },
+  {
+   "catalog": "eTeks#hood",
+   "x": 351.5,
+   "y": 482.7,
+   "angle": 90,
+   "name": "Coifa",
+   "size": null,
+   "elevation": 150
+  },
+  {
+   "catalog": "eTeks#fridgeFreezer",
+   "x": 185.7,
+   "y": 170.0,
+   "angle": -90,
+   "name": "Geladeira",
+   "size": [
+    70,
+    66,
+    185
+   ],
+   "elevation": 0
+  },
+  {
+   "catalog": "eTeks#kitchenCabinet",
+   "x": 185.7,
+   "y": 243.4,
+   "angle": -90,
+   "name": "Armário torre (base)",
+   "size": [
+    70,
+    62,
+    88
+   ],
+   "elevation": 0
+  },
+  {
+   "catalog": "eTeks#oven",
+   "x": 179.4,
+   "y": 243.4,
+   "angle": -90,
+   "name": "Micro-ondas",
+   "size": [
+    50,
+    40,
+    30
+   ],
+   "elevation": 92
+  },
+  {
+   "catalog": "eTeks#kitchenUpperCabinet",
+   "x": 183.6,
+   "y": 243.4,
+   "angle": -90,
+   "name": "Armário torre (alto)",
+   "size": [
+    70,
+    58,
+    100
+   ],
+   "elevation": 125
+  },
+  {
+   "catalog": "eTeks#clothesWasher",
+   "x": 47.2,
+   "y": 514.2,
+   "angle": 0,
+   "name": "Máquina",
+   "size": null,
+   "elevation": 0
+  },
+  {
+   "catalog": "eTeks#toiletUnit",
+   "x": 83.9,
+   "y": 251.8,
+   "angle": 180,
+   "name": "Vaso",
+   "size": null,
+   "elevation": 0
+  },
+  {
+   "catalog": "eTeks#washbasin",
+   "x": 42.0,
+   "y": 141.7,
+   "angle": 0,
+   "name": "Lavatório",
+   "size": null,
+   "elevation": 0
+  },
+  {
+   "catalog": "eTeks#toiletUnit",
+   "x": 435.5,
+   "y": 587.6,
+   "angle": 0,
+   "name": "Vaso",
+   "size": null,
+   "elevation": 0
+  },
+  {
+   "catalog": "eTeks#washbasin",
+   "x": 498.4,
+   "y": 582.4,
+   "angle": 0,
+   "name": "Lavatório",
+   "size": null,
+   "elevation": 0
+  },
+  {
+   "catalog": "eTeks#shower",
+   "x": 356.8,
+   "y": 624.3,
+   "angle": 0,
+   "name": "Box",
+   "size": [
+    70,
+    90,
+    200
+   ],
+   "elevation": 0
+  },
+  {
+   "catalog": "eTeks#toiletUnit",
+   "x": 923.4,
+   "y": 587.6,
+   "angle": 0,
+   "name": "Vaso",
+   "size": null,
+   "elevation": 0
+  },
+  {
+   "catalog": "eTeks#washbasin",
+   "x": 860.4,
+   "y": 582.4,
+   "angle": 0,
+   "name": "Lavatório",
+   "size": null,
+   "elevation": 0
+  },
+  {
+   "catalog": "eTeks#shower",
+   "x": 986.4,
+   "y": 624.3,
+   "angle": 0,
+   "name": "Box",
+   "size": [
+    70,
+    90,
+    200
+   ],
+   "elevation": 0
+  },
+  {
+   "catalog": "eTeks#bed140x190",
+   "x": 847.8,
+   "y": 881.4,
+   "angle": 180,
+   "name": "Cama",
+   "size": null,
+   "elevation": 0
+  },
+  {
+   "catalog": "eTeks#bedsideTable",
+   "x": 755.5,
+   "y": 960.1,
+   "angle": 180,
+   "name": "Criado",
+   "size": null,
+   "elevation": 0
+  },
+  {
+   "catalog": "eTeks#bedsideTable",
+   "x": 940.2,
+   "y": 960.1,
+   "angle": 180,
+   "name": "Criado",
+   "size": null,
+   "elevation": 0
+  },
+  {
+   "catalog": "eTeks#wardrobe",
+   "x": 697.8,
+   "y": 797.5,
+   "angle": -90,
+   "name": "Guarda-roupa",
+   "size": [
+    90,
+    55,
+    220
+   ],
+   "elevation": 0
+  },
+  {
+   "catalog": "eTeks#flatTV",
+   "x": 954.9,
+   "y": 696.7,
+   "angle": 0,
+   "name": "TV quarto",
+   "size": [
+    110,
+    8,
+    66
+   ],
+   "elevation": 100
+  },
+  {
+   "catalog": "eTeks#sofa2",
+   "x": 609.7,
+   "y": 839.5,
+   "angle": 90,
+   "name": "Sofá",
+   "size": null,
+   "elevation": 0
+  },
+  {
+   "catalog": "eTeks#desk",
+   "x": 435.5,
+   "y": 721.9,
+   "angle": 0,
+   "name": "Mesa L (BWC)",
+   "size": [
+    230,
+    60,
+    75
+   ],
+   "elevation": 0
+  },
+  {
+   "catalog": "eTeks#desk",
+   "x": 349.4,
+   "y": 832.1,
+   "angle": -90,
+   "name": "Mesa L (externa)",
+   "size": [
+    160,
+    60,
+    75
+   ],
+   "elevation": 0
+  },
+  {
+   "catalog": "eTeks#chest",
+   "x": 349.4,
+   "y": 946.5,
+   "angle": -90,
+   "name": "Gaveteiro",
+   "size": [
+    60,
+    55,
+    75
+   ],
+   "elevation": 0
+  },
+  {
+   "catalog": "eTeks#chair2",
+   "x": 425.0,
+   "y": 787.0,
+   "angle": 180,
+   "name": "Cadeira",
+   "size": null,
+   "elevation": 0
+  },
+  {
+   "catalog": "eTeks#desk",
+   "x": 876.2,
+   "y": 323.2,
+   "angle": 0,
+   "name": "Mesa",
+   "size": [
+    160,
+    70,
+    75
+   ],
+   "elevation": 0
+  },
+  {
+   "catalog": "eTeks#chair2",
+   "x": 876.2,
+   "y": 383.0,
+   "angle": 180,
+   "name": "Cadeira",
+   "size": null,
+   "elevation": 0
+  },
+  {
+   "catalog": "eTeks#chest",
+   "x": 928.6,
+   "y": 515.2,
+   "angle": 180,
+   "name": "Gaveteiro",
+   "size": null,
+   "elevation": 0
+  },
+  {
+   "catalog": "eTeks#fireplace",
+   "x": 855.2,
+   "y": 52.5,
+   "angle": 45,
+   "name": "Lareira",
+   "size": [
+    90,
+    60,
+    250
+   ],
+   "elevation": 0
+  },
+  {
+   "catalog": "eTeks#kitchenCabinet",
+   "x": 949.6,
+   "y": 59.8,
+   "angle": 0,
+   "name": "Bancada",
+   "size": [
+    70,
+    85,
+    90
+   ],
+   "elevation": 0
+  },
+  {
+   "catalog": "eTeks#sink",
+   "x": 991.6,
+   "y": 59.8,
+   "angle": 0,
+   "name": "Pia churrasqueira",
+   "size": [
+    60,
+    64,
+    105
+   ],
+   "elevation": 0
+  },
+  {
+   "catalog": "eTeks#texturableBox",
+   "x": 1044.1,
+   "y": 59.8,
+   "angle": 0,
+   "name": "Churrasqueira",
+   "size": [
+    55,
+    85,
+    100
+   ],
+   "elevation": 0
+  },
+  {
+   "catalog": "eTeks#plant",
+   "x": 1054.6,
+   "y": 251.8,
+   "angle": 0,
+   "name": "Planta",
+   "size": null,
+   "elevation": 0
+  }
+ ],
+ "lights": [
+  {
+   "entity": "switch.tasmota_cozinha_cozinha",
+   "name": "Cozinha",
+   "kind": "point",
+   "points": [
+    [
+     273.9,
+     335.8
+    ]
+   ],
+   "elevation": 250,
+   "power": 0.6,
+   "color": "#FFE3B0"
+  },
+  {
+   "entity": "switch.tasmota_salatv_relay1",
+   "name": "Spots",
+   "kind": "spots",
+   "points": [
+    [
+     406.1,
+     299.1
+    ],
+    [
+     406.1,
+     362.0
+    ],
+    [
+     406.1,
+     425.0
+    ],
+    [
+     406.1,
+     487.9
+    ]
+   ],
+   "elevation": 250,
+   "power": 0.45,
+   "color": "#FFD9A0"
+  },
+  {
+   "entity": "switch.tasmota",
+   "name": "Sala Forte",
+   "kind": "strip",
+   "points": [
+    [
+     608.6,
+     283.3
+    ],
+    [
+     608.6,
+     535.2
+    ]
+   ],
+   "elevation": 250,
+   "power": 0.6,
+   "color": "#FFF4E0"
+  },
+  {
+   "entity": "switch.tasmota_cozinha_sala_forte",
+   "name": "Sala Fraca",
+   "kind": "strip",
+   "points": [
+    [
+     493.2,
+     26.2
+    ],
+    [
+     493.2,
+     535.2
+    ]
+   ],
+   "elevation": 250,
+   "power": 0.4,
+   "color": "#FFE7C2"
+  },
+  {
+   "entity": "switch.tasmota_churrasqueira_churrasqueira_2",
+   "name": "Churrasqueira",
+   "kind": "point",
+   "points": [
+    [
+     960.1,
+     157.4
+    ]
+   ],
+   "elevation": 250,
+   "power": 0.6,
+   "color": "#FFD59A"
+  },
+  {
+   "entity": "switch.tasmota_2",
+   "name": "HomeGui",
+   "kind": "point",
+   "points": [
+    [
+     872.0,
+     415.5
+    ]
+   ],
+   "elevation": 250,
+   "power": 0.6,
+   "color": "#FFF1DC"
+  },
+  {
+   "entity": "switch.tasmota_churrasqueira_churrasqueira",
+   "name": "Quarto",
+   "kind": "point",
+   "points": [
+    [
+     847.8,
+     839.5
+    ]
+   ],
+   "elevation": 250,
+   "power": 0.6,
+   "color": "#FFE3B0"
+  },
+  {
+   "entity": null,
+   "name": "HomeIsa",
+   "kind": "point",
+   "points": [
+    [
+     485.8,
+     839.5
+    ]
+   ],
+   "elevation": 250,
+   "power": 0.6,
+   "color": "#FFE3B0"
+  }
+ ]
+}
