@@ -22,9 +22,27 @@ hard shadows, Bayer dither instead of gray, pt-BR copy).
 | BTN_1 … BTN_8 | toggle that light (Cozinha, Spots, Isa, Fraca, Forte, Quarto, Gui, Churras) |
 | ENTER (top slot 6, "Apagar tudo") | `switch.turn_off switch.alllights` |
 | ESC | repaint with a full (flashing) refresh |
-| HL_LEFT / HL_RIGHT | nothing yet (single screen) |
+| BTN_n held (LONG_PRESS) | open the room screen of light n |
+| HL_LEFT / HL_RIGHT | nothing on this screen (long press = LLSS switches app) |
 
 Isa has no automated light yet: its key is disabled in the enabled mask and answers with a notice.
+
+## Room screens
+
+Holding a light's key opens its room: the plan zoomed on the room (neighbours faded), its
+temperature and humidity, its lights with their state, and extras (Sala: TV, Gui: PC). Rooms are
+defined in `home.ROOMS`: Cozinha, Sala (Spots, Fraca, Forte), Isa, Quarto, Gui, Churrasqueira.
+
+| Key | Action |
+|---|---|
+| BTN_1 … BTN_8 | still toggle their light (same footer as home) |
+| BTN_n held | open that light's room; holding a key of the room you're in goes home |
+| ENTER (top slot 6, "Apagar cômodo") | turn off this room's lights |
+| ESC (top slot 7, "Voltar") | back home |
+| HL_LEFT / HL_RIGHT | previous / next room |
+
+A room left alone for `ROOM_TIMEOUT_MIN` minutes (default 5) goes back home on the next minute tick.
+`/preview.png?room=sala` renders a room.
 
 ## How it works
 
