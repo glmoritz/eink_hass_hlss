@@ -168,17 +168,19 @@ def mac_window(img, d, box, title):
     return (x0 + 2, ty1 + 1, x1 - 2, y1 - 2)        # client area
 
 
+# Top cells 0..1 (x 0..199) belong to the device: the firmware draws its
+# system zone there (battery, charging, the device-menu chevron) over every
+# frame. Bars start at this cell.
+SYSTEM_CELLS = 2
+
+
 def top_bar(d, title, right_text=""):
-    """Same top strip as the chess app: one bar over slots 0..5, chevron at btn9 (device menu)."""
+    """Same top strip as the chess app: one bar over slots 2..5; slots 0..1 are the device's."""
     y0, y1 = TOP_Y
-    bx0, bx1 = cell(0)[0], cell(5)[1]
+    bx0, bx1 = cell(SYSTEM_CELLS)[0], cell(5)[1]
     mac_box(d, (bx0, y0, bx1, y1), shadow=False)
     cy = (y0 + y1) // 2
-    hx = bx0 + 16
-    d.polygon([(hx - 7, cy - 4), (hx + 7, cy - 4), (hx, cy + 5)], fill=BLACK)
-    sep = bx0 + 34
-    d.line([(sep, y0 + 6), (sep, y1 - 6)], fill=BLACK)
-    d.text((sep + 10, cy - 11), title, font=F_TITLE, fill=BLACK)
+    d.text((bx0 + 12, cy - 11), title, font=F_TITLE, fill=BLACK)
     if right_text:
         tw = d.textbbox((0, 0), right_text, font=F_BODY)[2]
         d.text((bx1 - tw - 12, cy - 7), right_text, font=F_BODY, fill=BLACK)
