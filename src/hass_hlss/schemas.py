@@ -50,10 +50,23 @@ class Button(str, Enum):
     BTN_6 = "BTN_6"
     BTN_7 = "BTN_7"
     BTN_8 = "BTN_8"
-    ENTER = "ENTER"
-    ESC = "ESC"
-    HL_LEFT = "HL_LEFT"
-    HL_RIGHT = "HL_RIGHT"
+    # Top row, by position (cells 2..7). BTN_9 has no key and BTN_10 is the
+    # device's menu key, so neither is ever sent.
+    BTN_11 = "BTN_11"
+    BTN_12 = "BTN_12"
+    BTN_13 = "BTN_13"
+    BTN_14 = "BTN_14"
+    BTN_15 = "BTN_15"
+    BTN_16 = "BTN_16"
+
+
+# Top-row roles (docs/INTERFACE_DESIGN.md §4 in eink_lichess_hlss): 12/13 are
+# every app's ◀/▶, 15/16 this app's context keys. BTN_11 (app menu) and
+# BTN_14 are unused here.
+PREV = Button.BTN_12        # ◀ previous screen: home <- rooms
+NEXT = Button.BTN_13        # ▶ next screen
+OFF = Button.BTN_15         # "Apagar tudo" / "Apagar cômodo"
+BACK = Button.BTN_16        # room: back home; home: repaint with a full refresh
 
 
 class EventType(str, Enum):

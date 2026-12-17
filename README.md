@@ -20,10 +20,14 @@ hard shadows, Bayer dither instead of gray, pt-BR copy).
 | Key | Action |
 |---|---|
 | BTN_1 … BTN_8 | toggle that light (Cozinha, Spots, Isa, Fraca, Forte, Quarto, Gui, Churras) |
-| ENTER (top slot 6, "Apagar tudo") | `switch.turn_off switch.alllights` |
-| ESC | repaint with a full (flashing) refresh |
+| BTN_12 / BTN_13 (top ◀ ▶) | previous / next screen: home, then each room, wrapping (long press = LLSS switches app) |
+| BTN_15 (top, "Apagar tudo") | `switch.turn_off switch.alllights` |
+| BTN_16 | repaint with a full (flashing) refresh |
 | BTN_n held (LONG_PRESS) | open the room screen of light n |
-| HL_LEFT / HL_RIGHT | nothing on this screen (long press = LLSS switches app) |
+
+The top strip holds key-caps only (keys are named by position; see the chess repo's
+`docs/INTERFACE_DESIGN.md` §4). "Luzes" titles the plan window, and the count of lit lights
+sits under the plan legend.
 
 Isa has no automated light yet: its key is disabled in the enabled mask and answers with a notice.
 
@@ -37,9 +41,11 @@ defined in `home.ROOMS`: Cozinha, Sala (Spots, Fraca, Forte), Isa, Quarto, Gui, 
 |---|---|
 | BTN_1 … BTN_8 | still toggle their light (same footer as home) |
 | BTN_n held | open that light's room; holding a key of the room you're in goes home |
-| ENTER (top slot 6, "Apagar cômodo") | turn off this room's lights |
-| ESC (top slot 7, "Voltar") | back home |
-| HL_LEFT / HL_RIGHT | previous / next room |
+| BTN_12 / BTN_13 (top ◀ ▶) | previous / next screen (home, rooms) |
+| BTN_15 (top, "Apagar cômodo") | turn off this room's lights |
+| BTN_16 (top, "Voltar") | back home |
+
+The room's name and the clock title the plan window.
 
 A room left alone for `ROOM_TIMEOUT_MIN` minutes (default 5) goes back home on the next minute tick.
 `/preview.png?room=sala` renders a room.

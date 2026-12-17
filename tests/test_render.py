@@ -52,9 +52,10 @@ def test_every_key_has_a_room_and_rooms_render():
     for room in home.ROOMS:
         f = build_frame(v, room, 50, 50)
         assert Image.open(io.BytesIO(f.png)).size == (800, 480)
-        assert f.top_mask & (1 << 7)                       # ESC = back
+        assert f.top_mask & (1 << 7)                       # BTN_16 = back
         hashes.add(f.hash)
     assert len(hashes) == len(home.ROOMS)
-    assert home.top_enabled_mask("isa") == 1 << 7          # no automated light: no "Apagar cômodo"
+    # ◀ ▶ + "Voltar"; no automated light, so no "Apagar cômodo"
+    assert home.top_enabled_mask("isa") == (1 << 3) | (1 << 4) | (1 << 7)
     assert home.extra_rows(home.ROOMS["sala"], v) == [("TV", "ligada")]
     assert home.climate(home.ROOMS["isa"], v) == ("--°", "sem sensor")

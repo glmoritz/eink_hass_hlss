@@ -90,17 +90,20 @@ def test_key_without_entity_and_other_events(app):
     r = press(c, f"BTN_{idx + 1}").json()
     assert r["status"] == "NO_CHANGE" and "sem automação" in r["notice"]
     assert press(c, "BTN_1", "RELEASE").json()["status"] == "NO_CHANGE"
-    assert press(c, "HL_LEFT").json()["status"] == "NO_CHANGE"
-    assert press(c, "ENTER", "LONG_PRESS").json()["status"] == "NO_CHANGE"
+    assert press(c, "BTN_11").json()["status"] == "NO_CHANGE"          # no app menu here
+    assert press(c, "BTN_14").json()["status"] == "NO_CHANGE"
+    assert press(c, "BTN_15", "LONG_PRESS").json()["status"] == "NO_CHANGE"
+    for gone in ("ENTER", "ESC", "HL_LEFT", "HL_RIGHT", "BTN_9", "BTN_10"):
+        assert press(c, gone).status_code == 422
     n = len(frames)
-    assert press(c, "ESC").json()["status"] == "NEW_FRAME" and frames[n][2]["full_refresh"]
+    assert press(c, "BTN_16").json()["status"] == "NEW_FRAME" and frames[n][2]["full_refresh"]
 
 
 def test_enter_turns_everything_off(app):
     c, main, frames, calls = app
     c.post("/api/instances/init", json=INIT)
     main.screen.ha.states[home.KEYS[1][1]] = "on"
-    r = press(c, "ENTER").json()
+    r = press(c, "BTN_15").json()
     assert r["status"] == "NEW_FRAME" and not main.screen.view().lit
 
 
@@ -124,7 +127,8 @@ def test_init_without_strip_heights_still_sends_pressed_strips(app):
     body = {**INIT, "display": {"width": 800, "height": 480, "bit_depth": 1, "partial_refresh": False}}
     c.post("/api/instances/init", json=body)
     kw = frames[-1][2]
-    assert kw["top_pressed"] and kw["bottom_pressed"] and kw["top_enabled_mask"] == 1 << 6
+    assert kw["top_pressed"] and kw["bottom_pressed"]
+    assert kw["top_enabled_mask"] == (1 << 3) | (1 << 4) | (1 << 6)       # ◀ ▶ "Apagar tudo"
 
 
 def test_llss_base_url_overrides_callbacks(monkeypatch):
@@ -149,19 +153,19 @@ def test_long_press_opens_room(app):
     sala = home.KEYS.index(next(k for k in home.KEYS if k[0] == "Sala Forte")) + 1
     r = press(c, f"BTN_{sala}", "LONG_PRESS").json()
     assert r["status"] == "NEW_FRAME" and inst.screen == "sala"
-    assert frames[-1][2]["top_enabled_mask"] == (1 << 6) | (1 << 7)
+    assert frames[-1][2]["top_enabled_mask"] == (1 << 3) | (1 << 4) | (1 << 6) | (1 << 7)
     assert c.get("/api/instances/inst-1/status").json()["active_screen"] == "sala"
-    # HL keys walk the rooms, ESC goes home
-    press(c, "HL_RIGHT")
+    # ◀/▶ (BTN_12/BTN_13) walk home + the rooms, BTN_16 goes home
+    press(c, "BTN_13")
     assert inst.screen == "isa"
-    press(c, "HL_LEFT")
-    press(c, "HL_LEFT")
+    press(c, "BTN_12")
+    press(c, "BTN_12")
     assert inst.screen == "cozinha"
     # a short press still toggles its light, and stays in the room
     n = len(calls)
     press(c, "BTN_2")
     assert inst.screen == "cozinha" and calls[n][1] == "turn_on"
-    assert press(c, "ESC").json()["status"] == "NEW_FRAME" and inst.screen == "home"
+    assert press(c, "BTN_16").json()["status"] == "NEW_FRAME" and inst.screen == "home"
     # long press on the room you're in goes home too
     press(c, "BTN_1", "LONG_PRESS")
     assert inst.screen == "cozinha"
@@ -177,7 +181,7 @@ def test_enter_in_room_turns_its_lights_off(app):
         main.screen.ha.states[e] = "on"
     main.screen.ha.states[home.KEYS[0][1]] = "on"           # cozinha stays on
     press(c, "BTN_2", "LONG_PRESS")
-    press(c, "ENTER")
+    press(c, "BTN_15")
     assert calls[-1] == ("switch", "turn_off", room.entities)
     assert main.screen.view().lit == {home.KEYS[0][0]}
 
@@ -193,3 +197,15 @@ def test_room_times_out(app):
     inst.screen_at -= main.settings.room_timeout_min * 60
     main.screen.expire_rooms()
     assert inst.screen == "home"
+
+
+def test_prev_next_cycle_home_and_rooms(app):
+    c, main, *_ = app
+    c.post("/api/instances/init", json=INIT)
+    inst = main.store.get("inst-1")
+    press(c, "BTN_12")                                   # ◀ from home: the last room
+    assert inst.screen == home.ROOM_ORDER[-1]
+    press(c, "BTN_13")                                   # ▶ wraps back home
+    assert inst.screen == home.HOME
+    press(c, "BTN_13")
+    assert inst.screen == home.ROOM_ORDER[0]

@@ -68,7 +68,7 @@ PY
 4. **Show it on a device**: LLSS admin UI → device → assign instance (and set it active), or
    `POST /api/admin/devices/<device_id>/assign-instance` with body `{"device_id", "instance_id"}`,
    then `POST /api/admin/devices/<device_id>/set-active-instance?instance_id=<id>`. With several instances on a device,
-   long-press HL_LEFT/HL_RIGHT switches between them.
+   a long press of ◀/▶ (BTN_12/BTN_13) switches between them.
 
 ## Verify
 

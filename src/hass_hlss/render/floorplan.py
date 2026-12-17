@@ -170,20 +170,9 @@ def mac_window(img, d, box, title):
 
 # Top cells 0..1 (x 0..199) belong to the device: the firmware draws its
 # system zone there (battery, charging, the device-menu chevron) over every
-# frame. Bars start at this cell.
+# frame. Cells 2..7 are the app's keys BTN_11..BTN_16, so the top strip holds
+# key-caps only: a title bar there would sit over keys (INTERFACE_DESIGN §4).
 SYSTEM_CELLS = 2
-
-
-def top_bar(d, title, right_text=""):
-    """Same top strip as the chess app: one bar over slots 2..5; slots 0..1 are the device's."""
-    y0, y1 = TOP_Y
-    bx0, bx1 = cell(SYSTEM_CELLS)[0], cell(5)[1]
-    mac_box(d, (bx0, y0, bx1, y1), shadow=False)
-    cy = (y0 + y1) // 2
-    d.text((bx0 + 12, cy - 11), title, font=F_TITLE, fill=BLACK)
-    if right_text:
-        tw = d.textbbox((0, 0), right_text, font=F_BODY)[2]
-        d.text((bx1 - tw - 12, cy - 7), right_text, font=F_BODY, fill=BLACK)
 
 
 def key_cap(d, i, y0y1, pressed=False):
@@ -362,9 +351,23 @@ def minimap(img, box, name):
 
 
 def top_key(d, slot, label, pressed=False):
-    """A labelled key-cap in the top strip (slot 6 = ENTER, slot 7 = ESC)."""
+    """A labelled key-cap in the top strip; slot 2..7 is key BTN_11..BTN_16. Labels "◀" and
+    "▶" are drawn as triangles (the bitmap fonts have no such glyphs)."""
     x0, y0, x1, y1 = key_cap(d, slot, TOP_Y, pressed)
-    text_c(d, ((x0 + x1) / 2, (y0 + y1) / 2), label, F_SMALL, fill=WHITE if pressed else BLACK)
+    fg = WHITE if pressed else BLACK
+    cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+    if label == "◀":
+        d.polygon([(cx + 6, cy - 9), (cx + 6, cy + 9), (cx - 7, cy)], fill=fg)
+    elif label == "▶":
+        d.polygon([(cx - 6, cy - 9), (cx - 6, cy + 9), (cx + 7, cy)], fill=fg)
+    else:
+        text_c(d, (cx, cy), label, F_SMALL, fill=fg)
+
+
+def nav_keys(d, pressed):
+    """◀ / ▶ on BTN_12 / BTN_13 (slots 3, 4): previous / next screen, as in every app."""
+    top_key(d, 3, "◀", "prev" in pressed)
+    top_key(d, 4, "▶", "next" in pressed)
 
 
 def footer(img, lit, pressed):
@@ -398,24 +401,24 @@ DYN = {}
 
 def render(lit=frozenset(), pressed: Collection = (), temps=None, minimaps=True, now=None, values=True,
            lit_rooms=None, status=None):
-    """pressed: key-caps drawn pressed (inverted): footer slot indexes 0..7 and/or "all" (top
-    slot 6). values=False leaves out everything that changes (count, temperatures, clock) and
-    records their positions in DYN instead; lit_rooms overrides which rooms get the 'lit' dither.
-    status replaces the 'N acesas' count in the top bar (e.g. when Home Assistant is offline)."""
+    """pressed: key-caps drawn pressed (inverted): footer slot indexes 0..7 and/or "prev",
+    "next", "all" (top slots 3, 4, 6). values=False leaves out everything that changes (count,
+    temperatures, clock) and records their positions in DYN instead; lit_rooms overrides which
+    rooms get the 'lit' dither. status replaces the 'N acesas' count under the plan legend
+    (e.g. when Home Assistant is offline)."""
     temps = temps or {}
     img = Image.new("L", (W, H), WHITE)
     d = ImageDraw.Draw(img)
     n_on = len(lit)
     count = "nenhuma acesa" if not n_on else f"{n_on} acesa" + ("s" if n_on > 1 else "")
-    top_bar(d, "Luzes", (status if status is not None else count) if values else "")
-    DYN["count"] = (cell(5)[1] - 12, (TOP_Y[0] + TOP_Y[1]) / 2, "right", F_BODY.size if hasattr(F_BODY, "size") else 15)
-    top_key(d, 6, "Apagar\ntudo", "all" in pressed)       # slot 6 (ENTER): all off
+    nav_keys(d, pressed)
+    top_key(d, 6, "Apagar\ntudo", "all" in pressed)       # BTN_15: all off
 
     # plan window, centred
     s = 0.334
     pw, ph = 1090 * s, 1005 * s
     wx0 = round(W / 2 - pw / 2 - 8)
-    win = mac_window(img, d, (wx0, 56, round(wx0 + pw + 16), 56 + 21 + round(ph) + 10), "Planta")
+    win = mac_window(img, d, (wx0, 56, round(wx0 + pw + 16), 56 + 21 + round(ph) + 10), "Luzes")
     P = Plan(win[0] + 6, win[1] + 5, s)
     DYN["plan"] = (P.ox, P.oy, P.s)
     draw_plan(img, P, lit, lit_rooms=lit_rooms)
@@ -426,6 +429,10 @@ def render(lit=frozenset(), pressed: Collection = (), temps=None, minimaps=True,
     d.text((lx + 22, ly - 6), "apagada", font=F_SMALL, fill=BLACK)
     badge(d, lx + 9, ly + 24, "", True, r=6)
     d.text((lx + 26, ly + 18), "acesa", font=F_SMALL, fill=BLACK)
+    # how many are on (or why the screen is stale), under the legend
+    DYN["count"] = (lx, ly + 44, "left", 15)
+    if values:
+        d.text((lx, ly + 44), status if status is not None else count, font=F_BODY, fill=BLACK)
     nx, ny = P.p(40, 900)
     d.line([(nx, ny), (nx + 26, ny)], fill=BLACK, width=2)
     d.polygon([(nx + 34, ny), (nx + 24, ny - 6), (nx + 24, ny + 6)], fill=BLACK)
@@ -521,17 +528,19 @@ def render_room(title, focus, lights, climate, extras=(), lit=frozenset(), press
 
     focus: apto.json room ids the plan zooms to; lights: light names (ORDER) listed with their
     state; climate: (temperature, humidity line); extras: (label, value) rows under the lights.
-    Top strip: ENTER = turn the room's lights off (only if one has an entity), ESC = back.
+    Top strip: ◀/▶ = previous/next screen, BTN_15 = turn the room's lights off (only if one
+    has an entity), BTN_16 = back home. The room's name and the clock title the plan window.
     The footer is the same as on the home screen, so every key still drives its light."""
     img = Image.new("L", (W, H), WHITE)
     d = ImageDraw.Draw(img)
     now = now or datetime.now()
-    top_bar(d, title, status if status is not None else now.strftime("%H:%M"))
+    nav_keys(d, pressed)
     if any(FIXTURES[n].get("entity") for n in lights):
         top_key(d, 6, "Apagar\ncômodo", "all" in pressed)
     top_key(d, 7, "Voltar", "esc" in pressed)
 
-    win = mac_window(img, d, PLAN_BOX, "Planta")
+    win = mac_window(img, d, PLAN_BOX,
+                     f"{title}   {status if status is not None else now.strftime('%H:%M')}")
     plan_zoom(img, (win[0] + 2, win[1] + 2, win[2] - 2, win[3] - 2), focus, lit)
     d = ImageDraw.Draw(img)
 

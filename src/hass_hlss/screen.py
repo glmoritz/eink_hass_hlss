@@ -1,9 +1,10 @@
 """The 'Luzes' screen as a service: HA state -> 1-bit frame -> LLSS, and keys -> HA services.
 
 Screens (per instance): 'home' (whole flat) and one per room (home.ROOMS).
-  home   BTN_n toggle light n | BTN_n long = room of light n | ENTER all off | ESC full refresh
+  home   BTN_n toggle light n | BTN_n long = room of light n | BTN_15 all off | BTN_16 full refresh
   room   BTN_n toggle light n | BTN_n long = room of light n (its own room: back home)
-         ENTER room lights off | ESC back home | HL_LEFT/HL_RIGHT previous/next room
+         BTN_15 room lights off | BTN_16 back home
+  both   BTN_12/BTN_13 (◀/▶) previous/next screen: home, then each room, wrapping
   A room screen nobody touched for ROOM_TIMEOUT_MIN minutes goes back home on the next minute tick.
   (The firmware sends either PRESS or LONG_PRESS for a key, never both.)
 
@@ -12,7 +13,7 @@ When frames are pushed:
   * a key is pressed -> right away, optimistically (the frame shows the new state before HA
     confirms; if HA doesn't confirm within OVERRIDE_TTL s the real state is drawn again)
   * every minute on the minute (clock); temperatures/humidity ride along with this tick
-  * every FULL_REFRESH_EVERY_MIN minutes with the full_refresh hint (clears ghosting); ESC too
+  * every FULL_REFRESH_EVERY_MIN minutes with the full_refresh hint (clears ghosting); BTN_16 on home too
 Frames identical to the last one accepted by LLSS are not re-sent.
 """
 
@@ -33,13 +34,13 @@ from hass_hlss import home, llss
 from hass_hlss.config import Settings
 from hass_hlss.ha import HomeAssistant
 from hass_hlss.render import floorplan as fp
-from hass_hlss.schemas import Button, EventType, InputEvent, InputResponse, InputStatus
+from hass_hlss.schemas import BACK, NEXT, OFF, PREV, EventType, InputEvent, InputResponse, InputStatus
 from hass_hlss.store import Instance, Store
 
 log = logging.getLogger(__name__)
 
 OVERRIDE_TTL = 10.0
-ALL_PRESSED = frozenset(range(fp.BTN_N)) | {"all", "esc"}
+ALL_PRESSED = frozenset(range(fp.BTN_N)) | {"prev", "next", "all", "esc"}
 CACHE_MAX = 32
 
 
@@ -229,7 +230,8 @@ class ScreenService:
         room = home.ROOMS.get(inst.screen)
         if room:
             inst.screen_at = time.monotonic()       # touching the screen keeps the room open
-        key = int(b.value.removeprefix("BTN_")) - 1 if b.value.startswith("BTN_") else None
+        n = int(b.value.removeprefix("BTN_"))
+        key = n - 1 if n <= fp.BTN_N else None                 # bottom-row light key, 0..7
         if kind == EventType.LONG_PRESS:
             if key is None:
                 return InputResponse(status=InputStatus.NO_CHANGE)
@@ -237,20 +239,20 @@ class ScreenService:
             return await self.show(inst, home.HOME if target == inst.screen else target)
         if kind != EventType.PRESS:
             return InputResponse(status=InputStatus.NO_CHANGE)
-        if b == Button.ESC:
+        if b == BACK:
             if room:
                 return await self.show(inst, home.HOME)
             fid = await self.push(inst, force=True, full_refresh=True)   # repaint, with a flashing refresh
             return InputResponse(status=InputStatus.NEW_FRAME, frame_id=fid, message="full refresh")
-        if b in (Button.HL_LEFT, Button.HL_RIGHT):
-            if not room:
-                return InputResponse(status=InputStatus.NO_CHANGE)
-            i = home.ROOM_ORDER.index(room.id) + (1 if b == Button.HL_RIGHT else -1)
-            return await self.show(inst, home.ROOM_ORDER[i % len(home.ROOM_ORDER)])
+        if b in (PREV, NEXT):
+            i = home.SCREEN_CYCLE.index(inst.screen) + (1 if b == NEXT else -1)
+            return await self.show(inst, home.SCREEN_CYCLE[i % len(home.SCREEN_CYCLE)])
+        if b != OFF and key is None:                          # BTN_11, BTN_14: unused here
+            return InputResponse(status=InputStatus.NO_CHANGE)
         if not self.online:
             return InputResponse(status=InputStatus.ERROR, message="home assistant offline",
                                  notice="Home Assistant fora do ar")
-        if b == Button.ENTER:
+        if b == OFF:
             if room:
                 ents = room.entities
                 if not ents:

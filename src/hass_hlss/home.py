@@ -15,7 +15,7 @@ _ENTITY = {li["name"]: li.get("entity") for li in fp.APTO["lights"]}
 
 # footer slot i (BTN_{i+1}) -> (light name, entity or None)
 KEYS: list[tuple[str, str | None]] = [(name, _ENTITY.get(name)) for name in fp.ORDER]
-ALL_OFF = "switch.alllights"     # top slot 6 / ENTER: "Apagar tudo"
+ALL_OFF = "switch.alllights"     # BTN_15 (top slot 6): "Apagar tudo"
 
 # screen field -> (temperature entity, humidity entity)
 SENSORS: dict[str, tuple[str | None, str | None]] = {
@@ -62,7 +62,8 @@ ROOMS: dict[str, Room] = {r.id: r for r in [
          readings=(("Adega", "adega"), ("Cerveja", "cerveja"), ("Lá fora", "ext"))),
 ]}
 ROOM_OF = {n: r.id for r in ROOMS.values() for n in r.lights}           # light name -> room id
-ROOM_ORDER = list(dict.fromkeys(ROOM_OF[n] for n in fp.ORDER))           # HL_LEFT/HL_RIGHT cycle
+ROOM_ORDER = list(dict.fromkeys(ROOM_OF[n] for n in fp.ORDER))
+SCREEN_CYCLE = [HOME, *ROOM_ORDER]                                       # ◀/▶ walk this, wrapping
 assert set(ROOM_OF) == set(fp.ORDER), "every key needs a room"
 
 LIGHT_ENTITIES = {e for _, e in KEYS if e}
@@ -79,11 +80,13 @@ def bottom_enabled_mask() -> int:
 
 
 def top_enabled_mask(screen: str = HOME) -> int:
-    """Home: only ENTER (slot 6, all off). Room: ENTER (room off, if it has automated lights) + ESC (back)."""
+    """Top slots with a key-cap. Every screen: ◀ ▶ (slots 3, 4). Home: "Apagar tudo" (6).
+    Room: "Apagar cômodo" (6, if it has automated lights) and "Voltar" (7)."""
+    nav = (1 << 3) | (1 << 4)
     room = ROOMS.get(screen)
     if room is None:
-        return 1 << 6
-    return (1 << 7) | ((1 << 6) if room.entities else 0)
+        return nav | (1 << 6)
+    return nav | (1 << 7) | ((1 << 6) if room.entities else 0)
 
 
 TOP_ENABLED_MASK = top_enabled_mask()
