@@ -50,6 +50,7 @@ class Room:
 
 
 HOME = "home"
+SAVER = "saver"           # the idle screen (render/saver.py): not in SCREEN_CYCLE, any key leaves it
 ROOMS: dict[str, Room] = {r.id: r for r in [
     Room("cozinha", "Cozinha", ("cozinha",), ("Cozinha",), "coz"),
     Room("sala", "Sala", ("estar", "salatv"), ("Spots", "Sala Fraca", "Sala Forte"), "sala",
@@ -82,6 +83,8 @@ def bottom_enabled_mask() -> int:
 def top_enabled_mask(screen: str = HOME) -> int:
     """Top slots with a key-cap. Every screen: ◀ ▶ (slots 3, 4). Home: "Apagar tudo" (6).
     Room: "Apagar cômodo" (6, if it has automated lights) and "Voltar" (7)."""
+    if screen == SAVER:
+        return 0                                          # no key-caps: any key wakes it
     nav = (1 << 3) | (1 << 4)
     room = ROOMS.get(screen)
     if room is None:
@@ -134,6 +137,8 @@ def view(states: dict[str, str], now: datetime, online: bool = True) -> View:
             temps[k] = t
             if he:
                 temps[k + "_h"] = fmt_hum(states.get(he), "--% umidade")
+    inside = [x for k in ROOM_FIELDS if SENSORS[k][0] and (x := _num(states.get(SENSORS[k][0]))) is not None]
+    temps["inside"] = fmt_temp(str(sum(inside) / len(inside))) if inside else "--°"   # the idle screen
     extras = {e: states.get(e) for e in EXTRA_ENTITIES}
     return View(lit, temps, now.replace(second=0, microsecond=0), online, extras)
 

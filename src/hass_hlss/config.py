@@ -29,6 +29,9 @@ class Settings(BaseSettings):
     full_refresh_every_min: int = 60
     # A room screen (long press on a light key) goes back home after N idle minutes; 0 = never
     room_timeout_min: int = 5
+    # With no key pressed for N minutes, show the idle screen (big clock over the chessboard,
+    # render/saver.py); any key wakes it back home. 0 = never
+    saver_idle_min: int = 10
 
     # Registered instances (callbacks, display) survive restarts here
     data_dir: Path = Path("data")

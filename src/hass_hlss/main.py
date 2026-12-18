@@ -108,9 +108,10 @@ async def health() -> Health:
 
 @app.get("/preview.png", tags=["debug"])
 async def preview(scale: int = 1, room: str = home.HOME) -> Response:
-    """What the screen shows right now (internal network only; no LLSS involved). ?room=sala etc."""
-    if room != home.HOME and room not in home.ROOMS:
-        raise HTTPException(status.HTTP_404_NOT_FOUND, f"rooms: {', '.join(home.ROOMS)}")
+    """What the screen shows right now (internal network only; no LLSS involved). ?room=sala etc.,
+    ?room=saver for the idle screen."""
+    if room not in (home.HOME, home.SAVER) and room not in home.ROOMS:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, f"rooms: {', '.join(home.ROOMS)}, saver")
     img = await asyncio.to_thread(render_view, screen.view(), room)
     if scale > 1:
         k = min(scale, 4)

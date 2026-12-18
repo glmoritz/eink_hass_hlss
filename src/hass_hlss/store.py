@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import os
+import time
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -22,6 +23,8 @@ class Instance:
     # screen shown (home or a home.ROOMS id) and when it was opened (monotonic); a restart goes home
     screen: str = field(default="home", compare=False)
     screen_at: float = field(default=0.0, compare=False)
+    # last key press (monotonic): the idle screen comes SAVER_IDLE_MIN after it
+    key_at: float = field(default_factory=time.monotonic, compare=False)
 
 
 class Store:
@@ -45,7 +48,7 @@ class Store:
         old = self.items.get(inst.instance_id)
         if old:  # re-init: keep what we know about its last frame
             inst.frame_id, inst.frame_hash, inst.frame_at = old.frame_id, old.frame_hash, old.frame_at
-            inst.screen, inst.screen_at = old.screen, old.screen_at
+            inst.screen, inst.screen_at, inst.key_at = old.screen, old.screen_at, old.key_at
         self.items[inst.instance_id] = inst
         self._save()
         return inst

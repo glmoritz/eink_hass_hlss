@@ -209,3 +209,39 @@ def test_prev_next_cycle_home_and_rooms(app):
     assert inst.screen == home.HOME
     press(c, "BTN_13")
     assert inst.screen == home.ROOM_ORDER[0]
+
+
+def test_idle_screen_after_no_key_and_any_key_wakes(app):
+    c, main, frames, calls = app
+    c.post("/api/instances/init", json=INIT)
+    inst = main.store.get("inst-1")
+    press(c, "BTN_6", "LONG_PRESS")                      # a room, so the wake visibly goes home
+    assert main.screen.enter_saver() == []               # a key just now: not idle
+    inst.key_at -= main.settings.saver_idle_min * 60
+    assert main.screen.enter_saver() == [inst]
+    assert inst.screen == home.SAVER
+    assert main.screen.enter_saver() == []               # already there
+
+    n = len(frames)
+    r = press(c, "BTN_1")                                # would toggle a light: here it only wakes
+    assert r.json()["status"] == "NEW_FRAME" and r.json()["message"] == "wake"
+    assert inst.screen == home.HOME and calls == []
+    assert frames[n][2]["full_refresh"] is True
+
+    inst.key_at -= main.settings.saver_idle_min * 60
+    main.screen.enter_saver()
+    press(c, "BTN_13", "LONG_PRESS")                     # long presses wake it too
+    assert inst.screen == home.HOME
+
+
+def test_idle_screen_frame(app):
+    c, main, frames, _ = app
+    c.post("/api/instances/init", json=INIT)
+    inst = main.store.get("inst-1")
+    inst.key_at -= main.settings.saver_idle_min * 60
+    main.screen.enter_saver()
+    import asyncio
+    asyncio.run(main.screen.push(inst, full_refresh=True))
+    _, png, kw = frames[-1]
+    assert kw["top_pressed"] is None and kw["bottom_pressed"] is None   # no key-caps to press
+    assert home.top_enabled_mask(home.SAVER) == 0

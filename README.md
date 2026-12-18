@@ -50,6 +50,15 @@ The room's name and the clock title the plan window.
 A room left alone for `ROOM_TIMEOUT_MIN` minutes (default 5) goes back home on the next minute tick.
 `/preview.png?room=sala` renders a room.
 
+## Idle screen
+
+With no key pressed for `SAVER_IDLE_MIN` minutes (default 10), the screen gives way to a big
+clock over the case's chessboard, with the date and the temperature inside (the average of the
+room sensors) and outside. Any key, short or long, only wakes it back home; both changes flash a
+full refresh. It is the firmware's own screensaver redrawn here (same board, DSEG7 digits, haloed
+text): the firmware's saver waits for 10 minutes without a frame, which never happens while
+this app sends one every minute. `/preview.png?room=saver` renders it.
+
 ## How it works
 
 ```
@@ -78,6 +87,7 @@ src/hass_hlss/
   security.py    shared-key JWTs (LLSS ↔ HLSS)
   store.py       instances.json
   render/floorplan.py   the 1-bit renderer (port of home-assistant-planta/eink/floorplan_eink.py)
+  render/saver.py       the idle screen; assets/saver_board.png is hello_eink's src/saver_board.bin
   render/assets/        apto.json (plan geometry + light entities), Chicago/Geneva fonts
 ```
 

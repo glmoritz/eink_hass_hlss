@@ -6,6 +6,10 @@ Screens (per instance): 'home' (whole flat) and one per room (home.ROOMS).
          BTN_15 room lights off | BTN_16 back home
   both   BTN_12/BTN_13 (◀/▶) previous/next screen: home, then each room, wrapping
   A room screen nobody touched for ROOM_TIMEOUT_MIN minutes goes back home on the next minute tick.
+  saver  with no key for SAVER_IDLE_MIN minutes, any screen gives way to the idle screen (big clock
+         over the chessboard, temperature inside and out: render/saver.py). Any key, short or
+         long, only wakes it back home. Both changes ask for a full refresh. It takes the place
+         of the firmware's own saver, which never starts while frames come every minute.
   (The firmware sends either PRESS or LONG_PRESS for a key, never both.)
 
 When frames are pushed:
@@ -34,6 +38,7 @@ from hass_hlss import home, llss
 from hass_hlss.config import Settings
 from hass_hlss.ha import HomeAssistant
 from hass_hlss.render import floorplan as fp
+from hass_hlss.render import saver
 from hass_hlss.schemas import BACK, NEXT, OFF, PREV, EventType, InputEvent, InputResponse, InputStatus
 from hass_hlss.store import Instance, Store
 
@@ -60,6 +65,9 @@ def _png(img: Image.Image) -> bytes:
 
 
 def render_view(v: home.View, screen: str = home.HOME, pressed=()) -> Image.Image:
+    if screen == home.SAVER:
+        return saver.render(v.now, v.temps.get("inside", "--°"), v.temps.get("ext", "--°"),
+                            status=None if v.online else "Home Assistant fora do ar")
     status = None if v.online else "sem conexão"
     room = home.ROOMS.get(screen)
     if room is None:
@@ -73,7 +81,7 @@ def build_frame(v: home.View, screen: str, top_h: int, bottom_h: int) -> Frame:
     img = render_view(v, screen)
     png = _png(img)
     top = bottom = None
-    if top_h or bottom_h:
+    if (top_h or bottom_h) and screen != home.SAVER:      # the saver has no key-caps to press
         pr = render_view(v, screen, ALL_PRESSED)
         top = _png(pr.crop((0, 0, fp.W, top_h))) if top_h else None
         bottom = _png(pr.crop((0, fp.H - bottom_h, fp.W, fp.H))) if bottom_h else None
@@ -168,7 +176,10 @@ class ScreenService:
             n = self.now()
             full = bool(every) and (n.hour * 60 + n.minute) % every == 0
             self.expire_rooms()
-            await self.push_all(full_refresh=full)
+            dozing = self.enter_saver()
+            await self.push_all_safe(dozing, full_refresh=True)
+            ids = {i.instance_id for i in dozing}
+            await self.push_all_safe([i for i in self.store.all() if i.instance_id not in ids], full_refresh=full)
 
     def expire_rooms(self) -> None:
         """Room screens left alone for ROOM_TIMEOUT_MIN go back home."""
@@ -177,6 +188,17 @@ class ScreenService:
             if timeout and inst.screen != home.HOME and time.monotonic() - inst.screen_at >= timeout:
                 log.info("%s: %s idle, back home", inst.instance_id, inst.screen)
                 inst.screen = home.HOME
+
+    def enter_saver(self) -> list[Instance]:
+        """Instances with no key for SAVER_IDLE_MIN go to the idle screen; returns those that just did."""
+        idle = self.settings.saver_idle_min * 60
+        dozing = []
+        for inst in self.store.all():
+            if idle and inst.screen != home.SAVER and time.monotonic() - inst.key_at >= idle:
+                log.info("%s: no key for %d min, idle screen", inst.instance_id, self.settings.saver_idle_min)
+                inst.screen, inst.screen_at = home.SAVER, time.monotonic()
+                dozing.append(inst)
+        return dozing
 
     async def start(self) -> None:
         self.spawn(self.clock())
@@ -227,6 +249,11 @@ class ScreenService:
 
     async def handle_input(self, inst: Instance, ev: InputEvent) -> InputResponse:
         b, kind = ev.button, ev.event_type
+        inst.key_at = time.monotonic()
+        if inst.screen == home.SAVER:                       # any key only wakes it
+            inst.screen, inst.screen_at = home.HOME, time.monotonic()
+            fid = await self.push(inst, full_refresh=True)
+            return InputResponse(status=InputStatus.NEW_FRAME, frame_id=fid, message="wake")
         room = home.ROOMS.get(inst.screen)
         if room:
             inst.screen_at = time.monotonic()       # touching the screen keeps the room open
